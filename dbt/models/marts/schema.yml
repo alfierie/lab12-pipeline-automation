@@ -11,6 +11,12 @@ models:
     columns:
       - name: product_id
         tests: [unique, not_null]
+      - name: category
+        tests:
+          - not_null
+          - accepted_values:          # Part E.5: only the 3 known categories
+              arguments:
+                values: ['Electronics', 'Furniture', 'Accessories']
 
   - name: dim_date
     columns:
@@ -36,3 +42,14 @@ models:
           - not_null
           - relationships:            # no orphan products
               arguments: {to: ref('dim_product'), field: product_id}
+
+  # Part E: tests for the new marts
+  - name: mart_revenue_growth
+    columns:
+      - name: ym
+        tests: [unique, not_null]
+
+  - name: mart_top_customers
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
